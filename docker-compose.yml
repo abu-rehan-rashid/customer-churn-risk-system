@@ -1,6 +1,7 @@
 services:
   api:
     build: .
+    image: churn-risk:latest
     container_name: churn-risk-api
     ports:
       - "8000:8000"
@@ -15,7 +16,7 @@ services:
       retries: 3
 
   ui:
-    build: .
+    image: churn-risk:latest
     container_name: churn-risk-ui
     command: ["streamlit", "run", "ui_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
     ports:
@@ -24,9 +25,14 @@ services:
       - PREDICTIONS_DB_PATH=/app/logs/predictions.db
     volumes:
       - churn_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     depends_on:
       api:
         condition: service_healthy
 
 volumes:
-  churn_logs:
+  churn_logs: 

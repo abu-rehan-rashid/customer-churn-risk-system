@@ -8,7 +8,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.predict import ChurnRiskEngine
+from src.predict import HIGH_RISK_CUTOFF, MEDIUM_RISK_CUTOFF, ChurnRiskEngine
 from src.threshold_optimizer import find_optimal_threshold
 
 # Page Config
@@ -197,9 +197,12 @@ with tab1:
                     "axis": {"range": [0, 100]},
                     "bar": {"color": color},
                     "steps": [
-                        {"range": [0, 23], "color": "rgba(0, 204, 150, 0.15)"},
-                        {"range": [23, 55], "color": "rgba(255, 165, 0, 0.15)"},
-                        {"range": [55, 100], "color": "rgba(255, 75, 75, 0.15)"},
+                        {"range": [0, round(MEDIUM_RISK_CUTOFF * 100)], "color": "rgba(0, 204, 150, 0.15)"},
+                        {
+                            "range": [round(MEDIUM_RISK_CUTOFF * 100), round(HIGH_RISK_CUTOFF * 100)],
+                            "color": "rgba(255, 165, 0, 0.15)",
+                        },
+                        {"range": [round(HIGH_RISK_CUTOFF * 100), 100], "color": "rgba(255, 75, 75, 0.15)"},
                     ],
                 },
             )
@@ -302,7 +305,10 @@ with tab2:
         },
     )
     fig_sens.add_hline(
-        y=55, line_dash="dash", line_color="red", annotation_text="High Risk Cutoff (55%)"
+        y=round(HIGH_RISK_CUTOFF * 100),
+        line_dash="dash",
+        line_color="red",
+        annotation_text=f"High Risk Cutoff ({round(HIGH_RISK_CUTOFF * 100)}%)",
     )
     fig_sens.update_layout(height=340, margin={"l": 15, "r": 15, "t": 40, "b": 15})
     st.plotly_chart(fig_sens, use_container_width=True)
@@ -398,7 +404,7 @@ with tab4:
         )
     with roi_c3:
         offer_success_rate = (
-            st.slider("Assumed Campaign Save Rate (%)", min_value=10, max_value=90, value=50) / 100.0
+            st.slider("Assumed Campaign Save Rate (%)", min_value=10, max_value=90, value=35) / 100.0
         )
 
     oof_path = "models/oof_predictions.csv"
@@ -451,7 +457,7 @@ with tab4:
         st.warning("Out-of-fold predictions missing. Run 'python src/train.py' to enable cost-threshold simulation.")
 
     with st.expander("📡 Live FastAPI Inference & Request Telemetry (logs/predictions.db)", expanded=True):
-        db_path = "logs/predictions.db"
+        db_path = os.getenv("PREDICTIONS_DB_PATH", "logs/predictions.db")
         if os.path.exists(db_path):
             try:
                 with sqlite3.connect(db_path) as conn:

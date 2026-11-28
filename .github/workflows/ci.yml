@@ -34,6 +34,9 @@ jobs:
         run: |
           docker build -t churn-risk-api:ci .
           docker run -d --name churn-smoke -p 8000:8000 churn-risk-api:ci
-          sleep 5
-          curl -f http://127.0.0.1:8000/health
-          docker rm -f churn-smoke
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/health && exit 0
+            sleep 2
+          done
+          docker logs churn-smoke
+          exit 1

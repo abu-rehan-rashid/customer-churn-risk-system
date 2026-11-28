@@ -6,7 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN grep -v '^xgboost' requirements.txt > requirements-docker.txt \
+    && pip install --no-cache-dir --default-timeout=120 --retries=10 xgboost-cpu \
+    && pip install --no-cache-dir --default-timeout=120 --retries=10 -r requirements-docker.txt
 
 COPY src/ ./src/
 COPY data/ ./data/
