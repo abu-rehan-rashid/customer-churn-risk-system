@@ -5,12 +5,13 @@
 Production-style churn prediction system on the IBM Telco Customer Churn dataset (also published on Kaggle), featuring **calibrated XGBoost probabilities**, **SHAP explanations**, a **cost-based ROI threshold optimizer**, a **Streamlit analytics workbench**, and a **FastAPI scoring service** with **SQLite request logging** and **automated CI** (lint, train, test, Docker smoke test).
 
 <p align="center">
-  <img width="100%" alt="Real-Time Evaluator & SHAP Explainability" src="https://github.com/user-attachments/assets/9f68b9cc-38a5-4f0e-ae54-a779ed6633b9" />
+  <img width="100%" alt="Executive risk scoring with SHAP attribution" src="docs/screenshots/01-executive-risk.png" />
 </p>
 
 <p align="center">
-  <img width="48%" alt="What-if Sensitivity Simulator" src="https://github.com/user-attachments/assets/81b1247c-9e8d-4058-b4c2-b6b916b22130" />
-  <img width="48%" alt="Model Health & Governance Metrics" src="https://github.com/user-attachments/assets/127108f3-2c41-46b3-9b47-108c022df74f" />
+  <img width="32%" alt="Retention simulator" src="docs/screenshots/02-retention-simulator.png" />
+  <img width="32%" alt="Cost-based ROI threshold optimizer" src="docs/screenshots/03-roi-optimizer.png" />
+  <img width="32%" alt="Holdout validation and governance metrics" src="docs/screenshots/04-model-governance.png" />
 </p>
 
 ---

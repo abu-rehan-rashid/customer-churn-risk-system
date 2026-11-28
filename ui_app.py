@@ -504,11 +504,12 @@ with tab4:
                     text_auto=True,
                     title="Holdout Confusion Matrix",
                     labels={"x": "Predicted", "y": "Actual", "color": "Count"},
-                    x=["Retained (0)", "Churned (1)"],
-                    y=["Retained (0)", "Churned (1)"],
+                    x=["Retained", "Churned"],
+                    y=["Retained", "Churned"],
                     color_continuous_scale="Blues",
                 )
-                fig_cm.update_layout(height=280)
+                fig_cm.update_layout(height=360, coloraxis_showscale=False)
+                fig_cm.update_xaxes(tickangle=0)
                 st.plotly_chart(fig_cm, use_container_width=True)
 
             with col_b:
@@ -523,7 +524,8 @@ with tab4:
                         orientation="h",
                         title="Holdout Mean |SHAP| Feature Importance Share",
                     )
-                    fig_imp.update_layout(height=280)
+                    fig_imp.update_layout(height=360)
+                    fig_imp.update_yaxes(dtick=1)
                     st.plotly_chart(fig_imp, use_container_width=True)
                 else:
                     st.info("Run 'python src/train.py' to compute feature importances.")
